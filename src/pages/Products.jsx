@@ -1,0 +1,204 @@
+import React, { useState, useEffect } from 'react';
+import { useSearchParams, Link } from 'react-router-dom';
+import { supabase } from '../supabaseClient';
+import { useCart } from '../context/CartContext';
+import { Filter, Search, ShoppingCart } from 'lucide-react';
+
+export const Products = () => {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const [categories, setCategories] = useState([]);
+  const [products, setProducts] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const { addToCart } = useCart();
+
+  const categoryFilter = searchParams.get('category');
+  const searchFilter = searchParams.get('search');
+
+  useEffect(() => {
+    const fetchFiltersAndProducts = async () => {
+      setLoading(true);
+      try {
+        const { data: catData } = await supabase.from('categories').select('*');
+        if (catData) setCategories(catData);
+
+        let query = supabase
+          .from('products')
+          .select('*, categories(name)')
+          .eq('is_active', true); // Show only active products!
+
+        if (categoryFilter) {
+          query = query.eq('category_id', categoryFilter);
+        }
+
+        if (searchFilter) {
+          query = query.ilike('name', `%${searchFilter}%`);
+        }
+
+        const { data: prodData, error } = await query;
+        if (!error && prodData) {
+          setProducts(prodData);
+        }
+      } catch (err) {
+        console.error('Error loading products list:', err);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchFiltersAndProducts();
+  }, [categoryFilter, searchFilter]);
+
+  const handleCategorySelect = (catId) => {
+    const params = new URLSearchParams(searchParams);
+    if (catId) {
+      params.set('category', catId);
+    } else {
+      params.delete('category');
+    }
+    setSearchParams(params);
+  };
+
+  return (
+    <div style={{ display: 'flex', gap: '32px' }}>
+      
+      {/* Sidebar Filters */}
+      <aside style={{ width: '240px', flexShrink: 0 }} className="products-sidebar">
+        <div className="card" style={{ padding: '20px', display: 'flex', flexDirection: 'column', gap: '20px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', borderBottom: '1px solid var(--border)', paddingBottom: '12px' }}>
+            <Filter size={18} />
+            <h3 style={{ fontSize: '1.125rem', fontWeight: '700' }}>Departments</h3>
+          </div>
+
+          <div>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+              <button
+                onClick={() => handleCategorySelect(null)}
+                className="btn-text"
+                style={{
+                  textAlign: 'left',
+                  fontWeight: !categoryFilter ? '700' : '400',
+                  color: !categoryFilter ? 'var(--primary)' : 'var(--text-secondary)',
+                  cursor: 'pointer'
+                }}
+              >
+                All Departments
+              </button>
+              {categories.map((cat) => (
+                <button
+                  key={cat.id}
+                  onClick={() => handleCategorySelect(cat.id)}
+                  className="btn-text"
+                  style={{
+                    textAlign: 'left',
+                    fontWeight: categoryFilter === cat.id ? '700' : '400',
+                    color: categoryFilter === cat.id ? 'var(--primary)' : 'var(--text-secondary)',
+                    cursor: 'pointer'
+                  }}
+                >
+                  {cat.name}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      {/* Product Listings Panel */}
+      <div style={{ flex: 1 }}>
+        <div className="page-header" style={{ marginBottom: '24px' }}>
+          <div>
+            <h1 className="page-title" style={{ fontSize: '1.75rem' }}>
+              {searchFilter ? `Search Results for "${searchFilter}"` : 'Wholesale Catalog'}
+            </h1>
+            <p className="page-subtitle" style={{ fontSize: '0.875rem' }}>
+              Showing {products.length} products
+            </p>
+          </div>
+        </div>
+
+        {loading ? (
+          <div className="grid grid-3" style={{ gap: '24px' }}>
+            {[1, 2, 3, 4, 5, 6].map((i) => (
+              <div key={i} className="skeleton" style={{ height: '320px', borderRadius: 'var(--radius-lg)' }}></div>
+            ))}
+          </div>
+        ) : products.length === 0 ? (
+          <div className="card text-center" style={{ padding: '60px' }}>
+            <p style={{ color: 'var(--text-secondary)', fontSize: '1.1rem', marginBottom: '8px' }}>
+              No products found matching your criteria.
+            </p>
+          </div>
+        ) : (
+          <div className="grid grid-3" style={{ gap: '24px' }}>
+            {products.map((product) => (
+              <div key={product.id} className="card card-hover" style={{
+                display: 'flex',
+                flexDirection: 'column',
+                padding: '16px'
+              }}>
+                {/* Product Image */}
+                <div style={{
+                  height: '180px',
+                  backgroundColor: '#f8fafc',
+                  borderRadius: 'var(--radius-md)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  marginBottom: '16px',
+                  overflow: 'hidden',
+                  border: '1px solid var(--border-light)'
+                }}>
+                  {product.image_url ? (
+                    <img
+                      src={product.image_url}
+                      alt={product.name}
+                      style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain' }}
+                    />
+                  ) : (
+                    <div style={{ fontSize: '0.875rem', color: 'var(--text-muted)' }}>No Image</div>
+                  )}
+                </div>
+
+                <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)', textTransform: 'uppercase' }}>
+                  SKU: {product.sku || 'N/A'}
+                </span>
+
+                <h3 style={{ fontSize: '1rem', fontWeight: '700', margin: '4px 0 8px 0', minHeight: '44px', lineHeight: '1.3' }}>
+                  <Link to={`/products/${product.id}`} style={{ color: 'var(--secondary)' }}>
+                    {product.name}
+                  </Link>
+                </h3>
+
+                <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', marginBottom: '12px' }}>
+                  Stock: <strong style={{ color: product.stock > 0 ? 'var(--success)' : 'var(--error)' }}>
+                    {product.stock > 0 ? `${product.stock} units` : 'Out of stock'}
+                  </strong>
+                </div>
+
+                <div style={{ display: 'flex', justify: 'space-between', alignItems: 'center', marginTop: 'auto', gap: '8px' }}>
+                  <div>
+                    <span style={{ fontSize: '0.75rem', color: 'var(--primary)', fontWeight: '600', display: 'block' }}>
+                      {product.categories?.name || 'Department Item'}
+                    </span>
+                    <div style={{ fontSize: '1.25rem', fontWeight: '800', color: 'var(--secondary)' }}>
+                      ${product.price ? product.price.toFixed(2) : '0.00'}
+                    </div>
+                  </div>
+                  <button
+                    onClick={() => addToCart(product, 1)}
+                    className="btn btn-primary btn-sm"
+                    style={{ padding: '8px 12px' }}
+                    disabled={product.stock <= 0}
+                  >
+                    <ShoppingCart size={14} /> Add
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+
+    </div>
+  );
+};
