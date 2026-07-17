@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { supabase } from '../supabaseClient';
-import { ArrowLeft, Clock, MapPin, DollarSign, Package } from 'lucide-react';
+import { ArrowLeft, Clock, MapPin, DollarSign, Package, Phone, Truck } from 'lucide-react';
 
 export const OrderDetails = () => {
   const { id } = useParams();
@@ -13,7 +13,7 @@ export const OrderDetails = () => {
     try {
       const { data: orderData, error: orderErr } = await supabase
         .from('orders')
-        .select('*')
+        .select('*, delivery_staff(*)')
         .eq('id', id)
         .single();
 
@@ -52,11 +52,10 @@ export const OrderDetails = () => {
           table: 'orders',
           filter: `id=eq.${id}`
         },
-        (payload) => {
+        async (payload) => {
           console.log('Realtime order update received:', payload);
-          if (payload.new) {
-            setOrder(prev => (prev ? { ...prev, ...payload.new } : payload.new));
-          }
+          // Refetch to get populated delivery staff joining
+          await fetchOrderDetails();
         }
       )
       .subscribe();
@@ -106,11 +105,11 @@ export const OrderDetails = () => {
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '8px' }}>
             <span style={{ fontSize: '0.875rem', color: 'var(--text-muted)' }}>Status</span>
             <span className={`badge ${
-              order.status === 'completed' ? 'badge-success' :
-              order.status === 'shipped' ? 'badge-primary' :
-              order.status === 'cancelled' ? 'badge-error' : 'badge-warning'
+              order.status === 'Delivered' ? 'badge-success' :
+              order.status === 'Cancelled' ? 'badge-error' :
+              order.status === 'Out For Delivery' ? 'badge-primary' : 'badge-warning'
             }`} style={{ padding: '8px 16px', fontSize: '0.875rem' }}>
-              {order.status || 'Pending'}
+              {order.status || 'Placed'}
             </span>
           </div>
         </div>
@@ -132,7 +131,6 @@ export const OrderDetails = () => {
               <thead>
                 <tr style={{ backgroundColor: 'var(--bg-main)', borderBottom: '1px solid var(--border)' }}>
                   <th style={{ padding: '14px 24px', fontSize: '0.75rem', fontWeight: '700', textTransform: 'uppercase', color: 'var(--text-secondary)' }}>Item</th>
-                  <th style={{ padding: '14px 24px', fontSize: '0.75rem', fontWeight: '700', textTransform: 'uppercase', color: 'var(--text-secondary)' }}>SKU</th>
                   <th style={{ padding: '14px 24px', fontSize: '0.75rem', fontWeight: '700', textTransform: 'uppercase', color: 'var(--text-secondary)' }}>Price</th>
                   <th style={{ padding: '14px 24px', fontSize: '0.75rem', fontWeight: '700', textTransform: 'uppercase', color: 'var(--text-secondary)', textAlign: 'center' }}>Quantity</th>
                   <th style={{ padding: '14px 24px', fontSize: '0.75rem', fontWeight: '700', textTransform: 'uppercase', color: 'var(--text-secondary)', textAlign: 'right' }}>Total</th>
@@ -143,9 +141,6 @@ export const OrderDetails = () => {
                   <tr key={item.id} style={{ borderBottom: '1px solid var(--border-light)' }}>
                     <td style={{ padding: '16px 24px', fontWeight: '600', fontSize: '0.875rem' }}>
                       {item.products?.name || 'Catalog Product'}
-                    </td>
-                    <td style={{ padding: '16px 24px', fontSize: '0.875rem', color: 'var(--text-secondary)' }}>
-                      {item.products?.sku || 'N/A'}
                     </td>
                     <td style={{ padding: '16px 24px', fontSize: '0.875rem' }}>
                       ${item.price ? item.price.toFixed(2) : '0.00'}
@@ -188,18 +183,49 @@ export const OrderDetails = () => {
             </div>
           </div>
 
-          {/* Shipping Address */}
+          {/* Delivery Address */}
           <div className="card" style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
             <h4 style={{ fontSize: '1rem', fontWeight: '700', display: 'flex', alignItems: 'center', gap: '8px' }}>
               <MapPin size={18} style={{ color: 'var(--primary)' }} /> Shipping Info
             </h4>
             <div style={{ fontSize: '0.875rem', display: 'flex', flexDirection: 'column', gap: '8px' }}>
               <div><strong>Deliver to:</strong></div>
-              <div style={{ color: 'var(--text-secondary)' }}>
-                {order.shipping_address || 'No shipping address recorded.'}
+              <div style={{ color: 'var(--text-secondary)', lineHeight: '1.4' }}>
+                {order.delivery_address || 'No delivery address recorded.'}
               </div>
             </div>
           </div>
+
+          {/* Assigned Delivery Partner Details */}
+          {order.delivery_staff && (
+            <div className="card" style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+              <h4 style={{ fontSize: '1rem', fontWeight: '700', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <Truck size={18} style={{ color: 'var(--primary)' }} /> Delivery Partner
+              </h4>
+              <div style={{
+                fontSize: '0.875rem',
+                backgroundColor: 'var(--bg-main)',
+                padding: '12px',
+                borderRadius: 'var(--radius-md)',
+                border: '1px solid var(--border)',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '8px'
+              }}>
+                <div style={{ fontWeight: '700', color: 'var(--secondary)' }}>
+                  {order.delivery_staff.name}
+                </div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: 'var(--text-secondary)' }}>
+                  <Phone size={14} /> {order.delivery_staff.phone}
+                </div>
+                {order.delivery_staff.vehicle_number && (
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: 'var(--text-secondary)' }}>
+                    <Truck size={14} /> {order.delivery_staff.vehicle_number}
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
         </aside>
       </div>
 
