@@ -14,6 +14,11 @@ export const Home = () => {
   const { addToCart } = useCart();
   const navigate = useNavigate();
 
+  const handleAddToCart = async (product, quantity) => {
+    await addToCart(product, quantity);
+    navigate('/cart');
+  };
+
   useEffect(() => {
     const fetchData = async () => {
       setLoading(true);
@@ -266,7 +271,7 @@ export const Home = () => {
 
           <div className="grid grid-4" style={{ gap: '20px' }}>
             {featuredProducts.map((product) => (
-              <ProductCard key={product.id} product={product} onAdd={addToCart} />
+              <ProductCard key={product.id} product={product} onAdd={handleAddToCart} />
             ))}
           </div>
         </section>
@@ -295,7 +300,7 @@ export const Home = () => {
         ) : (
           <div className="grid grid-4" style={{ gap: '20px' }}>
             {latestProducts.map((product) => (
-              <ProductCard key={product.id} product={product} onAdd={addToCart} />
+              <ProductCard key={product.id} product={product} onAdd={handleAddToCart} />
             ))}
           </div>
         )}

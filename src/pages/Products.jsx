@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useSearchParams, Link } from 'react-router-dom';
+import { useSearchParams, Link, useNavigate } from 'react-router-dom';
 import { supabase } from '../supabaseClient';
 import { useCart } from '../context/CartContext';
 import { Filter, Search, ShoppingCart } from 'lucide-react';
@@ -10,6 +10,12 @@ export const Products = () => {
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const { addToCart } = useCart();
+  const navigate = useNavigate();
+
+  const handleAddToCart = async (product, quantity) => {
+    await addToCart(product, quantity);
+    navigate('/cart');
+  };
 
   const categoryFilter = searchParams.get('category');
   const searchFilter = searchParams.get('search');
@@ -195,7 +201,7 @@ export const Products = () => {
                     </div>
 
                     <button
-                      onClick={() => addToCart(product, 1)}
+                      onClick={() => handleAddToCart(product, 1)}
                       className="btn btn-primary btn-sm"
                       style={{ padding: '8px 16px', borderRadius: 'var(--radius-md)', display: 'flex', alignItems: 'center', gap: '6px', fontWeight: '700' }}
                       disabled={!inStock}
