@@ -3,7 +3,7 @@ import { useNavigate, Link } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
 import { supabase } from '../supabaseClient';
-import { ArrowLeft, MapPin, CreditCard, ShieldCheck, ShoppingCart, CheckCircle2 } from 'lucide-react';
+import { ArrowLeft, MapPin, CreditCard, ShieldCheck, ShoppingCart, CheckCircle } from 'lucide-react';
 
 export const Checkout = () => {
   const { cartItems, cartTotal, clearCart } = useCart();
@@ -99,7 +99,7 @@ export const Checkout = () => {
         padding: '20px'
       }}>
         <div className="card text-center" style={{ maxWidth: '500px', padding: '40px', boxShadow: 'var(--shadow-lg)' }}>
-          <CheckCircle2 size={64} style={{ color: 'var(--success)', margin: '0 auto 20px auto' }} />
+          <CheckCircle size={64} style={{ color: 'var(--success)', margin: '0 auto 20px auto' }} />
           <h2 style={{ fontSize: '1.75rem', fontWeight: '800', marginBottom: '8px' }}>Order Placed Successfully!</h2>
           <p style={{ color: 'var(--text-secondary)', marginBottom: '24px', fontSize: '0.9rem' }}>
             Your wholesale request has been recorded. Directing you to your order tracking portal...
@@ -219,7 +219,7 @@ export const Checkout = () => {
             style={{ padding: '14px', fontSize: '1rem', fontWeight: '700' }}
             disabled={loading}
           >
-            {loading ? 'Processing Order...' : `Confirm & Place Order ($${cartTotal.toFixed(2)})`}
+            {loading ? 'Processing Order...' : `Confirm & Place Order (₹${cartTotal.toFixed(2)})`}
           </button>
         </div>
 
@@ -238,11 +238,11 @@ export const Checkout = () => {
                       {item.product?.name}
                     </span>
                     <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
-                      Qty: {item.quantity} • ${item.product?.price?.toFixed(2) || '0.00'} each
+                      Qty: {item.quantity} • ₹{item.product?.price?.toFixed(2) || '0.00'} each
                     </span>
                   </div>
                   <span style={{ fontWeight: '700', flexShrink: 0 }}>
-                    ${((item.product?.price || 0) * item.quantity).toFixed(2)}
+                    ₹{((item.product?.price || 0) * item.quantity).toFixed(2)}
                   </span>
                 </div>
               ))}
@@ -253,7 +253,7 @@ export const Checkout = () => {
             <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', fontSize: '0.875rem' }}>
               <div className="flex-between">
                 <span style={{ color: 'var(--text-secondary)' }}>Items Subtotal</span>
-                <span>${cartTotal.toFixed(2)}</span>
+                <span>₹{cartTotal.toFixed(2)}</span>
               </div>
               <div className="flex-between">
                 <span style={{ color: 'var(--text-secondary)' }}>Est. Freight Shipping</span>
@@ -262,7 +262,7 @@ export const Checkout = () => {
               <hr style={{ border: 'none', borderTop: '1px solid var(--border-light)', margin: '8px 0' }} />
               <div className="flex-between" style={{ fontSize: '1.125rem', fontWeight: '800', color: 'var(--secondary)' }}>
                 <span>Order Total</span>
-                <span>${cartTotal.toFixed(2)}</span>
+                <span>₹{cartTotal.toFixed(2)}</span>
               </div>
             </div>
           </div>

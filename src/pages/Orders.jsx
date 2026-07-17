@@ -112,7 +112,7 @@ export const Orders = () => {
                       </span>
                     </td>
                     <td style={{ padding: '16px 24px', fontWeight: '700', fontSize: '0.875rem' }}>
-                      ${order.total_amount ? order.total_amount.toFixed(2) : '0.00'}
+                      ₹{order.total_amount ? order.total_amount.toFixed(2) : '0.00'}
                     </td>
                     <td style={{ padding: '16px 24px' }}>
                       <Link to={`/orders/${order.id}`} className="btn btn-outline btn-sm" style={{ display: 'inline-flex', gap: '6px' }}>
