@@ -29,7 +29,7 @@ export const AuthProvider = ({ children }) => {
         setProfile(data);
         // Verify that all required fields are present
         const incomplete = !data.full_name || 
-                             !data.mobile_number || 
+                             !data.phone || 
                              !data.address || 
                              !data.city || 
                              !data.state || 
@@ -97,8 +97,7 @@ export const AuthProvider = ({ children }) => {
             {
               id: data.user.id,
               full_name: metadata.full_name || '',
-              company_name: metadata.company_name || '',
-              mobile_number: metadata.mobile_number || metadata.phone || '',
+              phone: metadata.phone || metadata.mobile_number || '',
               email: email,
               role: metadata.role || 'customer',
               created_at: new Date()

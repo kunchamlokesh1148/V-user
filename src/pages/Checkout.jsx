@@ -167,7 +167,7 @@ export const Checkout = () => {
                 {formattedAddress}
               </div>
               <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
-                Contact: {profile?.full_name} • Phone: {profile?.mobile_number}
+                Contact: {profile?.full_name} • Phone: {profile?.phone || profile?.mobile_number}
               </div>
             </div>
             <Link to="/profile" style={{ fontSize: '0.75rem', color: 'var(--primary)', fontWeight: '600', alignSelf: 'flex-start' }}>

@@ -19,7 +19,7 @@ export const CompleteProfile = () => {
   useEffect(() => {
     if (profile) {
       setFullName(profile.full_name || '');
-      setMobileNumber(profile.mobile_number || '');
+      setMobileNumber(profile.phone || '');
       setAddress(profile.address || '');
       setCity(profile.city || '');
       setState(profile.state || '');
@@ -41,12 +41,11 @@ export const CompleteProfile = () => {
           id: user.id,
           email: user.email,
           full_name: fullName,
-          mobile_number: mobileNumber,
+          phone: mobileNumber,
           address: address,
           city: city,
           state: state,
-          pincode: pincode,
-          updated_at: new Date()
+          pincode: pincode
         });
 
       if (updateError) throw updateError;
