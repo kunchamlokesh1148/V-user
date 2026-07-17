@@ -9,12 +9,11 @@ export const Products = () => {
   const [categories, setCategories] = useState([]);
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
-  const { addToCart } = useCart();
+  const { cartItems, addToCart, updateQuantity } = useCart();
   const navigate = useNavigate();
 
   const handleAddToCart = async (product, quantity) => {
     await addToCart(product, quantity);
-    navigate('/cart');
   };
 
   const categoryFilter = searchParams.get('category');
@@ -138,6 +137,7 @@ export const Products = () => {
           <div className="grid grid-3" style={{ gap: '24px' }}>
             {products.map((product) => {
               const inStock = product.stock > 0;
+              const cartItem = cartItems.find(item => item.product_id === product.id);
               return (
                 <div key={product.id} className="card card-hover" style={{
                   display: 'flex',
@@ -200,14 +200,75 @@ export const Products = () => {
                       </span>
                     </div>
 
-                    <button
-                      onClick={() => handleAddToCart(product, 1)}
-                      className="btn btn-primary btn-sm"
-                      style={{ padding: '8px 16px', borderRadius: 'var(--radius-md)', display: 'flex', alignItems: 'center', gap: '6px', fontWeight: '700' }}
-                      disabled={!inStock}
-                    >
-                      <ShoppingCart size={14} /> {inStock ? 'Add' : 'Out'}
-                    </button>
+                    {cartItem ? (
+                      <div style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        backgroundColor: 'var(--primary-light)',
+                        borderRadius: '100px',
+                        padding: '4px',
+                        gap: '8px',
+                        border: '1px solid rgba(0, 128, 96, 0.15)'
+                      }}>
+                        <button
+                          onClick={() => updateQuantity(cartItem.id, cartItem.quantity - 1)}
+                          style={{
+                            border: 'none',
+                            backgroundColor: '#ffffff',
+                            color: 'var(--primary)',
+                            width: '28px',
+                            height: '28px',
+                            borderRadius: '50%',
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            cursor: 'pointer',
+                            boxShadow: '0 2px 4px rgba(0,0,0,0.05)',
+                            fontWeight: '800',
+                            fontSize: '1.1rem'
+                          }}
+                        >
+                          -
+                        </button>
+                        <span style={{
+                          fontWeight: '800',
+                          color: 'var(--primary)',
+                          minWidth: '20px',
+                          textAlign: 'center',
+                          fontSize: '1rem'
+                        }}>
+                          {cartItem.quantity}
+                        </span>
+                        <button
+                          onClick={() => updateQuantity(cartItem.id, cartItem.quantity + 1)}
+                          style={{
+                            border: 'none',
+                            backgroundColor: 'var(--primary)',
+                            color: '#ffffff',
+                            width: '28px',
+                            height: '28px',
+                            borderRadius: '50%',
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            cursor: 'pointer',
+                            fontWeight: '800',
+                            fontSize: '1.1rem'
+                          }}
+                        >
+                          +
+                        </button>
+                      </div>
+                    ) : (
+                      <button
+                        onClick={() => handleAddToCart(product, 1)}
+                        className="btn btn-primary btn-sm"
+                        style={{ padding: '8px 16px', borderRadius: '100px', display: 'flex', alignItems: 'center', gap: '6px', fontWeight: '800' }}
+                        disabled={!inStock}
+                      >
+                        <span style={{ fontSize: '1.1rem', marginRight: '2px' }}>+</span> Add
+                      </button>
+                    )}
                   </div>
                 </div>
               );
