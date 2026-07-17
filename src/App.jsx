@@ -65,61 +65,26 @@ function AppContent() {
       <Route path="/forgot-password" element={<ForgotPassword />} />
       <Route path="/complete-profile" element={<CompleteProfile />} />
 
-      {/* Portal Application Layout Routes wrapped in profile completeness guard */}
+      {/* Secure Portal Layout: wrapped in authentication guard & profile completeness check */}
       <Route
         path="/"
         element={
-          <ProfileCheckGuard>
-            <Layout />
-          </ProfileCheckGuard>
+          <ProtectedRoute>
+            <ProfileCheckGuard>
+              <Layout />
+            </ProfileCheckGuard>
+          </ProtectedRoute>
         }
       >
         <Route index element={<Home />} />
         <Route path="products" element={<Products />} />
         <Route path="products/:id" element={<ProductDetails />} />
         <Route path="cart" element={<Cart />} />
-        
-        {/* Authenticated Customer Routes */}
-        <Route 
-          path="checkout" 
-          element={
-            <ProtectedRoute>
-              <Checkout />
-            </ProtectedRoute>
-          } 
-        />
-        <Route 
-          path="orders" 
-          element={
-            <ProtectedRoute>
-              <Orders />
-            </ProtectedRoute>
-          } 
-        />
-        <Route 
-          path="orders/:id" 
-          element={
-            <ProtectedRoute>
-              <OrderDetails />
-            </ProtectedRoute>
-          } 
-        />
-        <Route 
-          path="profile" 
-          element={
-            <ProtectedRoute>
-              <Profile />
-            </ProtectedRoute>
-          } 
-        />
-        <Route 
-          path="support" 
-          element={
-            <ProtectedRoute>
-              <Support />
-            </ProtectedRoute>
-          } 
-        />
+        <Route path="checkout" element={<Checkout />} />
+        <Route path="orders" element={<Orders />} />
+        <Route path="orders/:id" element={<OrderDetails />} />
+        <Route path="profile" element={<Profile />} />
+        <Route path="support" element={<Support />} />
       </Route>
 
       {/* Catch-all Redirect */}
