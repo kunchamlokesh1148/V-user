@@ -41,8 +41,8 @@ export const Navbar = () => {
       }}>
         {/* Mobile menu button */}
         <button 
-          className="btn btn-icon btn-outline" 
-          style={{ display: 'none', border: 'none' }}
+          className="btn btn-icon btn-outline mobile-menu-btn" 
+          style={{ border: 'none' }}
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           id="mobile-menu-toggle"
         >
@@ -68,7 +68,7 @@ export const Navbar = () => {
           </div>
           <div>
             <span style={{ fontWeight: '800', fontSize: '1.25rem', fontFamily: 'var(--font-heading)', color: 'var(--secondary)' }}>
-              Enterprise<span style={{ color: 'var(--primary)' }}>Wholesale</span>
+              <span className="brand-text-enterprise">Enterprise</span><span style={{ color: 'var(--primary)' }}>Wholesale</span>
             </span>
           </div>
         </Link>
@@ -99,7 +99,7 @@ export const Navbar = () => {
 
         {/* Action Links */}
         <nav style={{ display: 'flex', alignItems: 'center', gap: '20px' }} className="navbar-nav">
-          <Link to="/products" style={{ fontWeight: '500', color: 'var(--text-secondary)' }} className="nav-link">
+          <Link to="/products" style={{ fontWeight: '500', color: 'var(--text-secondary)' }} className="nav-link desktop-only-link">
             Shop Items
           </Link>
           

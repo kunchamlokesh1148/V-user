@@ -65,6 +65,8 @@ html, body {
   color: var(--text-main);
   line-height: 1.5;
   scroll-behavior: smooth;
+  overflow-x: hidden;
+  width: 100%;
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -126,6 +128,20 @@ button, input, select, textarea {
   .grid-3, .grid-4, .grid-5 { grid-template-columns: repeat(2, 1fr); }
   .grid-6 { grid-template-columns: repeat(2, 1fr); }
   .container { padding: 0 16px; }
+
+  /* Mobile Navbar adjustments */
+  .mobile-menu-btn {
+    display: flex !important;
+  }
+  .navbar-search-form {
+    display: none !important;
+  }
+  .desktop-only-link {
+    display: none !important;
+  }
+  .brand-text-enterprise {
+    display: none !important;
+  }
 }
 @media (max-width: 480px) {
   .grid-2, .grid-3, .grid-4, .grid-5, .grid-6 { grid-template-columns: 1fr; }
