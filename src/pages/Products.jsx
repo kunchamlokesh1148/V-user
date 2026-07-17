@@ -130,73 +130,178 @@ export const Products = () => {
           </div>
         ) : (
           <div className="grid grid-3" style={{ gap: '24px' }}>
-            {products.map((product) => (
-              <div key={product.id} className="card card-hover" style={{
-                display: 'flex',
-                flexDirection: 'column',
-                padding: '16px'
-              }}>
-                {/* Product Image */}
-                <div style={{
-                  height: '180px',
-                  backgroundColor: '#f8fafc',
-                  borderRadius: 'var(--radius-md)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  marginBottom: '16px',
-                  overflow: 'hidden',
-                  border: '1px solid var(--border-light)'
-                }}>
-                  {product.image ? (
-                    <img
-                      src={product.image}
-                      alt={product.name}
-                      style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain' }}
-                    />
+            {products.map((product) => {
+              const inStock = product.stock > 0;
+              return (
+                <div key={product.id} className="product-card-premium">
+                  {/* Image & Badges Container */}
+                  <div style={{
+                    height: '200px',
+                    backgroundColor: '#ffffff',
+                    borderRadius: '16px',
+                    position: 'relative',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    overflow: 'hidden',
+                    border: '1px solid #f1f3f7',
+                    marginBottom: '16px'
+                  }}>
+                    {/* Brand Badge */}
+                    {product.brand && (
+                      <span style={{
+                        position: 'absolute',
+                        top: '12px',
+                        left: '12px',
+                        backgroundColor: '#c07a00',
+                        color: '#ffffff',
+                        fontSize: '0.75rem',
+                        fontWeight: '700',
+                        padding: '4px 12px',
+                        borderRadius: '12px',
+                        textTransform: 'capitalize',
+                        zIndex: 2
+                      }}>
+                        {product.brand}
+                      </span>
+                    )}
+
+                    {/* Stock Badge */}
+                    <span style={{
+                      position: 'absolute',
+                      top: '12px',
+                      right: '12px',
+                      backgroundColor: inStock ? '#00a676' : '#f25c54',
+                      color: '#ffffff',
+                      fontSize: '0.75rem',
+                      fontWeight: '700',
+                      padding: '4px 12px',
+                      borderRadius: '12px',
+                      zIndex: 2
+                    }}>
+                      {inStock ? 'In Stock' : 'Out Of Stock'}
+                    </span>
+
+                    {product.image ? (
+                      <img
+                        src={product.image}
+                        alt={product.name}
+                        style={{ maxWidth: '90%', maxHeight: '90%', objectFit: 'contain' }}
+                      />
+                    ) : (
+                      <span style={{ fontSize: '0.85rem', color: '#94a3b8' }}>No Image</span>
+                    )}
+                  </div>
+
+                  {/* Name */}
+                  <h3 style={{
+                    fontSize: '1.1rem',
+                    fontWeight: '800',
+                    color: '#1e293b',
+                    margin: '0 0 6px 0',
+                    textTransform: 'capitalize',
+                    lineHeight: '1.4'
+                  }}>
+                    <Link to={`/products/${product.id}`} style={{ color: 'inherit', textDecoration: 'none' }}>
+                      {product.name}
+                    </Link>
+                  </h3>
+
+                  {/* Packaging Description */}
+                  <div style={{
+                    fontSize: '0.9rem',
+                    color: '#94a3b8',
+                    fontWeight: '600',
+                    marginBottom: '16px'
+                  }}>
+                    {product.wholesale_unit === 'Piece' ? '1 Piece' : `${product.wholesale_unit} of ${product.unit_pieces || 1}`}
+                  </div>
+
+                  {/* Price Row */}
+                  <div style={{
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    alignItems: 'baseline',
+                    marginBottom: '16px',
+                    marginTop: 'auto'
+                  }}>
+                    <div style={{ display: 'flex', alignItems: 'baseline', gap: '6px' }}>
+                      <span style={{
+                        fontSize: '1.4rem',
+                        fontWeight: '900',
+                        color: '#00a676'
+                      }}>
+                        ₹{product.price ? product.price.toFixed(0) : '0'}
+                      </span>
+                      <span style={{
+                        fontSize: '0.7rem',
+                        fontWeight: '700',
+                        color: '#94a3b8',
+                        letterSpacing: '0.5px'
+                      }}>
+                        WHOLESALE
+                      </span>
+                    </div>
+
+                    {product.mrp && (
+                      <div style={{ display: 'flex', alignItems: 'baseline', gap: '4px', fontSize: '0.8rem', fontWeight: '700', color: '#94a3b8' }}>
+                        <span>MRP</span>
+                        <span style={{ textDecoration: 'line-through', color: '#f25c54' }}>
+                          ₹{product.mrp.toFixed(0)}
+                        </span>
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Description Preview */}
+                  {product.description && (
+                    <p style={{
+                      fontSize: '0.8rem',
+                      color: '#64748b',
+                      margin: '0 0 16px 0',
+                      lineHeight: '1.4',
+                      display: '-webkit-box',
+                      WebkitLineClamp: 2,
+                      WebkitBoxOrient: 'vertical',
+                      overflow: 'hidden',
+                      minHeight: '36px'
+                    }}>
+                      {product.description}
+                    </p>
+                  )}
+
+                  {/* Add To Cart Button */}
+                  {inStock ? (
+                    <button
+                      onClick={() => addToCart(product, 1)}
+                      className="btn-add-cart-premium"
+                    >
+                      <span>+ Add to Cart</span>
+                    </button>
                   ) : (
-                    <div style={{ fontSize: '0.875rem', color: 'var(--text-muted)' }}>No Image</div>
+                    <button
+                      disabled
+                      style={{
+                        width: '100%',
+                        backgroundColor: '#f1f5f9',
+                        color: '#94a3b8',
+                        border: 'none',
+                        borderRadius: '100px',
+                        padding: '12px',
+                        fontSize: '0.95rem',
+                        fontWeight: '800',
+                        cursor: 'not-allowed',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center'
+                      }}
+                    >
+                      Out of Stock
+                    </button>
                   )}
                 </div>
-
-                {product.brand && (
-                  <span style={{ fontSize: '0.7rem', color: 'var(--primary)', fontWeight: '700', textTransform: 'uppercase', display: 'block', marginBottom: '2px' }}>
-                    {product.brand}
-                  </span>
-                )}
-
-                <h3 style={{ fontSize: '1rem', fontWeight: '700', margin: '4px 0 8px 0', minHeight: '44px', lineHeight: '1.3' }}>
-                  <Link to={`/products/${product.id}`} style={{ color: 'var(--secondary)' }}>
-                    {product.name}
-                  </Link>
-                </h3>
-
-                <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', marginBottom: '12px' }}>
-                  Stock: <strong style={{ color: product.stock > 0 ? 'var(--success)' : 'var(--error)' }}>
-                    {product.stock > 0 ? `${product.stock} units` : 'Out of stock'}
-                  </strong>
-                </div>
-
-                <div style={{ display: 'flex', justify: 'space-between', alignItems: 'center', marginTop: 'auto', gap: '8px' }}>
-                  <div>
-                    <span style={{ fontSize: '0.75rem', color: 'var(--primary)', fontWeight: '600', display: 'block' }}>
-                      {product.categories?.name || 'Department Item'}
-                    </span>
-                    <div style={{ fontSize: '1.25rem', fontWeight: '800', color: 'var(--secondary)' }}>
-                      ${product.price ? product.price.toFixed(2) : '0.00'}
-                    </div>
-                  </div>
-                  <button
-                    onClick={() => addToCart(product, 1)}
-                    className="btn btn-primary btn-sm"
-                    style={{ padding: '8px 12px' }}
-                    disabled={product.stock <= 0}
-                  >
-                    <ShoppingCart size={14} /> Add
-                  </button>
-                </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         )}
       </div>

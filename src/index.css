@@ -340,3 +340,47 @@ button, input, select, textarea {
   0% { background-position: 100% 50%; }
   100% { background-position: 0% 50%; }
 }
+
+/* Premium Product Card Styles */
+.product-card-premium {
+  background-color: #ffffff;
+  border: 1px solid #eef1f6;
+  border-radius: 24px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  cursor: pointer;
+}
+
+.product-card-premium:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.06);
+}
+
+.btn-add-cart-premium {
+  width: 100%;
+  background-color: #098b5c;
+  color: #ffffff;
+  border: none;
+  border-radius: 100px;
+  padding: 12px;
+  font-size: 0.95rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.btn-add-cart-premium:hover {
+  background-color: #06724a;
+}
+
+.btn-add-cart-premium:active {
+  transform: scale(0.98);
+}
