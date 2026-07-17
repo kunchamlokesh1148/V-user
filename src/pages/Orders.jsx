@@ -97,7 +97,7 @@ export const Orders = () => {
                 {orders.map((order) => (
                   <tr key={order.id} style={{ borderBottom: '1px solid var(--border-light)' }}>
                     <td style={{ padding: '16px 24px', fontWeight: '600', fontSize: '0.875rem' }}>
-                      #{order.id.slice(0, 8)}...
+                      #{order.id}
                     </td>
                     <td style={{ padding: '16px 24px', fontSize: '0.875rem', color: 'var(--text-secondary)' }}>
                       {new Date(order.created_at).toLocaleDateString(undefined, { dateStyle: 'medium' })}
