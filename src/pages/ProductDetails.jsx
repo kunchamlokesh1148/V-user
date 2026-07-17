@@ -79,9 +79,9 @@ export const ProductDetails = () => {
           backgroundColor: '#ffffff',
           minHeight: '360px'
         }}>
-          {product.image_url ? (
+          {product.image ? (
             <img
-              src={product.image_url}
+              src={product.image}
               alt={product.name}
               style={{ maxWidth: '100%', maxHeight: '400px', objectFit: 'contain' }}
             />
@@ -93,15 +93,23 @@ export const ProductDetails = () => {
         {/* Right Side: Product Details */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
           <div>
-            <span style={{ fontSize: '0.875rem', color: 'var(--primary)', fontWeight: '600', textTransform: 'uppercase' }}>
-              {product.categories?.name || 'Department Item'}
-            </span>
+            <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+              <span style={{ fontSize: '0.875rem', color: 'var(--primary)', fontWeight: '600', textTransform: 'uppercase' }}>
+                {product.categories?.name || 'Department Item'}
+              </span>
+              {product.brand && (
+                <>
+                  <span style={{ color: 'var(--text-muted)' }}>•</span>
+                  <span style={{ fontSize: '0.875rem', color: 'var(--text-secondary)', fontWeight: '700' }}>
+                    {product.brand}
+                  </span>
+                </>
+              )}
+            </div>
             <h1 style={{ fontSize: '2.25rem', fontWeight: '800', margin: '4px 0 8px 0', lineHeight: '1.2' }}>
               {product.name}
             </h1>
             <div style={{ display: 'flex', gap: '16px', fontSize: '0.875rem', color: 'var(--text-muted)' }}>
-              <span>SKU: <strong style={{ color: 'var(--text-secondary)' }}>{product.sku || 'N/A'}</strong></span>
-              <span>•</span>
               <span>Status: <strong style={{ color: product.stock > 0 ? 'var(--success)' : 'var(--error)' }}>
                 {product.stock > 0 ? `In Stock (${product.stock} units)` : 'Out of Stock'}
               </strong></span>

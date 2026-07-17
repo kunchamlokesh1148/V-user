@@ -34,7 +34,8 @@ export const Checkout = () => {
           user_id: user.id,
           status: 'pending',
           total_amount: cartTotal,
-          shipping_address: formattedAddress
+          delivery_address: formattedAddress,
+          payment_method: 'Cash on Delivery'
         })
         .select()
         .single();

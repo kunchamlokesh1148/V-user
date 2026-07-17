@@ -28,12 +28,11 @@ export const Home = () => {
           setCategories(catData);
         }
 
-        // Fetch featured active products
+        // Fetch featured active products (fallback to top 4 active items)
         const { data: featData, error: featError } = await supabase
           .from('products')
           .select('*, categories(name)')
-          .eq('is_active', true)
-          .eq('is_featured', true)
+          .eq('status', true)
           .limit(4);
 
         if (!featError && featData) {
@@ -44,7 +43,7 @@ export const Home = () => {
         const { data: lateData, error: lateError } = await supabase
           .from('products')
           .select('*, categories(name)')
-          .eq('is_active', true)
+          .eq('status', true)
           .order('created_at', { ascending: false })
           .limit(8);
 
@@ -334,9 +333,9 @@ const ProductCard = ({ product, onAdd }) => {
         overflow: 'hidden',
         border: '1px solid var(--border-light)'
       }}>
-        {product.image_url ? (
+        {product.image ? (
           <img
-            src={product.image_url}
+            src={product.image}
             alt={product.name}
             style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain' }}
           />
@@ -345,9 +344,11 @@ const ProductCard = ({ product, onAdd }) => {
         )}
       </div>
 
-      <span style={{ fontSize: '0.7rem', color: 'var(--text-muted)', textTransform: 'uppercase' }}>
-        SKU: {product.sku || 'N/A'}
-      </span>
+      {product.brand && (
+        <span style={{ fontSize: '0.7rem', color: 'var(--primary)', fontWeight: '700', textTransform: 'uppercase', display: 'block', marginBottom: '2px' }}>
+          {product.brand}
+        </span>
+      )}
 
       <h3 style={{ fontSize: '0.95rem', fontWeight: '700', margin: '4px 0 8px 0', minHeight: '40px', lineHeight: '1.3' }}>
         <Link to={`/products/${product.id}`} style={{ color: 'var(--secondary)' }}>

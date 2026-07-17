@@ -66,9 +66,9 @@ export const Cart = () => {
                 overflow: 'hidden',
                 flexShrink: 0
               }}>
-                {item.product?.image_url ? (
+                {item.product?.image ? (
                   <img
-                    src={item.product.image_url}
+                    src={item.product.image}
                     alt={item.product.name}
                     style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain' }}
                   />
@@ -84,9 +84,12 @@ export const Cart = () => {
                     {item.product?.name}
                   </Link>
                 </h3>
-                <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
-                  SKU: {item.product?.sku || 'N/A'}
-                </span>
+                {item.product?.brand && (
+                  <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)', display: 'block', textTransform: 'uppercase', fontWeight: '600', marginTop: '2px' }}>
+                    {item.product.brand}
+                  </span>
+                )}
+
                 <div style={{ fontSize: '1rem', fontWeight: '700', color: 'var(--primary)', marginTop: '4px' }}>
                   ${item.product?.price ? item.product.price.toFixed(2) : '0.00'} each
                 </div>

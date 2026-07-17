@@ -24,7 +24,7 @@ export const Products = () => {
         let query = supabase
           .from('products')
           .select('*, categories(name)')
-          .eq('is_active', true); // Show only active products!
+          .eq('status', true); // Show only active products!
 
         if (categoryFilter) {
           query = query.eq('category_id', categoryFilter);
@@ -148,9 +148,9 @@ export const Products = () => {
                   overflow: 'hidden',
                   border: '1px solid var(--border-light)'
                 }}>
-                  {product.image_url ? (
+                  {product.image ? (
                     <img
-                      src={product.image_url}
+                      src={product.image}
                       alt={product.name}
                       style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain' }}
                     />
@@ -159,9 +159,11 @@ export const Products = () => {
                   )}
                 </div>
 
-                <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)', textTransform: 'uppercase' }}>
-                  SKU: {product.sku || 'N/A'}
-                </span>
+                {product.brand && (
+                  <span style={{ fontSize: '0.7rem', color: 'var(--primary)', fontWeight: '700', textTransform: 'uppercase', display: 'block', marginBottom: '2px' }}>
+                    {product.brand}
+                  </span>
+                )}
 
                 <h3 style={{ fontSize: '1rem', fontWeight: '700', margin: '4px 0 8px 0', minHeight: '44px', lineHeight: '1.3' }}>
                   <Link to={`/products/${product.id}`} style={{ color: 'var(--secondary)' }}>
