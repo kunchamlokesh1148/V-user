@@ -11,6 +11,7 @@ import { Checkout } from './pages/Checkout';
 import { Orders } from './pages/Orders';
 import { OrderDetails } from './pages/OrderDetails';
 import { Profile } from './pages/Profile';
+import { Support } from './pages/Support';
 import { Login } from './pages/Login';
 import { Register } from './pages/Register';
 import { ForgotPassword } from './pages/ForgotPassword';
@@ -108,6 +109,14 @@ function AppContent() {
           element={
             <ProtectedRoute>
               <Profile />
+            </ProtectedRoute>
+          } 
+        />
+        <Route 
+          path="support" 
+          element={
+            <ProtectedRoute>
+              <Support />
             </ProtectedRoute>
           } 
         />

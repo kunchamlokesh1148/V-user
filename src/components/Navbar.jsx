@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ShoppingCart, User, LogOut, Package, Search, Menu, X, ChevronDown } from 'lucide-react';
+import { ShoppingCart, User, LogOut, Package, Search, Menu, X, ChevronDown, LifeBuoy } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useCart } from '../context/CartContext';
 
@@ -205,6 +205,20 @@ export const Navbar = () => {
                     className="dropdown-item"
                   >
                     <Package size={16} /> Order History
+                  </Link>
+                  <Link 
+                    to="/support" 
+                    onClick={() => setDropdownOpen(false)}
+                    style={{
+                      padding: '10px 16px',
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '10px',
+                      fontSize: '0.875rem'
+                    }}
+                    className="dropdown-item"
+                  >
+                    <LifeBuoy size={16} /> Support Tickets
                   </Link>
                   <hr style={{ border: 'none', borderTop: '1px solid var(--border)', margin: '4px 0' }} />
                   <button 
