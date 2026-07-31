@@ -125,7 +125,7 @@ export const ProductDetails = () => {
             <span style={{ fontSize: '0.875rem', color: 'var(--primary)', fontWeight: '600' }}>Wholesale Price</span>
             <div style={{ display: 'flex', alignItems: 'baseline', gap: '8px', flexWrap: 'wrap' }}>
               <span style={{ fontSize: '2rem', fontWeight: '800', color: 'var(--secondary)' }}>
-                ₹{product.price ? product.price.toFixed(2) : '0.00'}
+                ₹{product.price ? Number(product.price).toFixed(2) : '0.00'}
               </span>
               <span style={{ fontSize: '0.875rem', color: 'var(--text-secondary)' }}>
                 per {product.wholesale_unit === 'Piece' ? 'Piece' : `${product.wholesale_unit} of ${product.unit_pieces || 1}`}

@@ -91,7 +91,7 @@ export const Cart = () => {
                 )}
 
                 <div style={{ fontSize: '0.9rem', fontWeight: '700', color: 'var(--primary)', marginTop: '4px' }}>
-                  ₹{item.product?.price ? item.product.price.toFixed(2) : '0.00'} / {item.product?.wholesale_unit === 'Piece' ? 'Piece' : `${item.product?.wholesale_unit} of ${item.product?.unit_pieces || 1}`}
+                  ₹{item.product?.price ? Number(item.product.price).toFixed(2) : '0.00'} / {item.product?.wholesale_unit === 'Piece' ? 'Piece' : `${item.product?.wholesale_unit} of ${item.product?.unit_pieces || 1}`}
                 </div>
               </div>
 
@@ -123,7 +123,7 @@ export const Cart = () => {
 
               {/* Item Total Price */}
               <div style={{ width: '100px', textAlign: 'right', fontWeight: '800', fontSize: '1.125rem' }}>
-                ₹{( (item.product?.price || 0) * item.quantity ).toFixed(2)}
+                ₹{( Number(item.product?.price || 0) * item.quantity ).toFixed(2)}
               </div>
 
               {/* Remove Button */}
@@ -147,7 +147,7 @@ export const Cart = () => {
           <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', fontSize: '0.875rem' }}>
             <div className="flex-between">
               <span style={{ color: 'var(--text-secondary)' }}>Items Subtotal</span>
-              <span style={{ fontWeight: '600' }}>₹{cartTotal.toFixed(2)}</span>
+              <span style={{ fontWeight: '600' }}>₹{Number(cartTotal).toFixed(2)}</span>
             </div>
             <div className="flex-between">
               <span style={{ color: 'var(--text-secondary)' }}>Est. Freight Shipping</span>
@@ -162,7 +162,7 @@ export const Cart = () => {
             
             <div className="flex-between" style={{ fontSize: '1.125rem', fontWeight: '800', color: 'var(--secondary)' }}>
               <span>Grand Total</span>
-              <span>₹{cartTotal.toFixed(2)}</span>
+              <span>₹{Number(cartTotal).toFixed(2)}</span>
             </div>
           </div>
 

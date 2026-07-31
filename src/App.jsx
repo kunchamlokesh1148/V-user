@@ -17,42 +17,13 @@ import { Register } from './pages/Register';
 import { ForgotPassword } from './pages/ForgotPassword';
 import { CompleteProfile } from './pages/CompleteProfile';
 
-// Nav Guard forcing users with incomplete profiles to Complete Profile screen
+// Nav Guard (Bypassed: login requirement removed)
 const ProfileCheckGuard = ({ children }) => {
-  const { user, isProfileIncomplete, loading } = useAuth();
-  const location = useLocation();
-
-  if (loading) {
-    return (
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: '100vh' }}>
-        <div className="skeleton" style={{ width: '120px', height: '40px', borderRadius: 'var(--radius-md)' }}></div>
-      </div>
-    );
-  }
-
-  if (user && isProfileIncomplete && location.pathname !== '/complete-profile') {
-    return <Navigate to="/complete-profile" replace />;
-  }
-
   return children;
 };
 
-// Protected Route Component for authenticated wholesale buyers
+// Protected Route Component (Bypassed: login requirement removed)
 const ProtectedRoute = ({ children }) => {
-  const { user, loading } = useAuth();
-
-  if (loading) {
-    return (
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: '100vh' }}>
-        <div className="skeleton" style={{ width: '100px', height: '40px', borderRadius: 'var(--radius-md)' }}></div>
-      </div>
-    );
-  }
-
-  if (!user) {
-    return <Navigate to="/login" replace />;
-  }
-
   return children;
 };
 

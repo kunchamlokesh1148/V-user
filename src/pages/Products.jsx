@@ -187,11 +187,11 @@ export const Products = () => {
                       </span>
                       <div style={{ display: 'flex', alignItems: 'baseline', gap: '8px', flexWrap: 'wrap' }}>
                         <span style={{ fontSize: '1.25rem', fontWeight: '800', color: 'var(--secondary)' }}>
-                          ₹{product.price ? product.price.toFixed(2) : '0.00'}
+                          ₹{product.price ? Number(product.price).toFixed(2) : '0.00'}
                         </span>
                         {product.mrp && (
                           <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)', fontWeight: '600' }}>
-                            MRP <span style={{ textDecoration: 'line-through', color: 'var(--error)' }}>₹{product.mrp.toFixed(2)}</span>
+                            MRP <span style={{ textDecoration: 'line-through', color: 'var(--error)' }}>₹{Number(product.mrp).toFixed(2)}</span>
                           </span>
                         )}
                       </div>
