@@ -99,7 +99,7 @@ export const OrderDetails = () => {
               #{order.id}
             </h1>
             <p style={{ fontSize: '0.875rem', color: 'var(--text-secondary)', marginTop: '4px' }}>
-              Placed on {new Date(order.created_at).toLocaleDateString(undefined, { dateStyle: 'long', timeStyle: 'short' })}
+              Placed on {new Date(order.created_at).toLocaleString(undefined, { dateStyle: 'long', timeStyle: 'short' })}
             </p>
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '8px' }}>

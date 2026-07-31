@@ -154,7 +154,7 @@ export const Support = () => {
           ) : (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
               {tickets.map((t) => {
-                const dateStr = new Date(t.created_at).toLocaleDateString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
+                const dateStr = new Date(t.created_at).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
                 return (
                   <div key={t.id} style={{
                     padding: '16px',
