@@ -384,3 +384,83 @@ button, input, select, textarea {
 .btn-add-cart-premium:active {
   transform: scale(0.98);
 }
+
+/* User Portal Animations & Rich Visual Polish */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulseHeartbeat {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+@keyframes floatHero {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+/* Main Container Entrance */
+main.container {
+  animation: fadeInUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) ease-out;
+}
+
+/* Card Hover Elevation & Glow */
+.card, .product-card-premium {
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, border-color 0.25s ease !important;
+}
+
+.card:hover, .product-card-premium:hover {
+  transform: translateY(-6px) scale(1.01);
+  box-shadow: 0 16px 32px -8px rgba(0, 128, 96, 0.15), 0 6px 16px -4px rgba(15, 23, 42, 0.08) !important;
+  border-color: rgba(0, 128, 96, 0.3) !important;
+}
+
+/* Button Vibrancy */
+.btn {
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px -4px rgba(0, 128, 96, 0.35);
+}
+
+.btn:active {
+  transform: scale(0.96);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #008060 0%, #059669 50%, #10b981 100%) !important;
+  border: none !important;
+  box-shadow: 0 4px 12px rgba(0, 128, 96, 0.2);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #006e52 0%, #047857 50%, #059669 100%) !important;
+}
+
+/* Badge Smooth Scaling */
+.badge, span[style*="borderRadius: var(--radius-full)"] {
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease;
+}
+
+.badge:hover, span[style*="borderRadius: var(--radius-full)"]:hover {
+  transform: scale(1.05);
+}
+
