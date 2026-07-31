@@ -4,12 +4,15 @@ import { ShoppingCart, User, LogOut, Package, Search, Menu, X, ChevronDown, Life
 import { useAuth } from '../context/AuthContext';
 import { useCart } from '../context/CartContext';
 
+import { GetHelpModal } from './GetHelpModal';
+
 export const Navbar = () => {
   const { user, profile, signOut } = useAuth();
   const { cartCount } = useCart();
   const [searchQuery, setSearchQuery] = useState('');
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [isHelpModalOpen, setIsHelpModalOpen] = useState(false);
   const navigate = useNavigate();
 
   const handleSearchSubmit = (e) => {
@@ -102,6 +105,25 @@ export const Navbar = () => {
           <Link to="/products" style={{ fontWeight: '500', color: 'var(--text-secondary)' }} className="nav-link desktop-only-link">
             Shop Items
           </Link>
+
+          <button
+            onClick={() => setIsHelpModalOpen(true)}
+            style={{
+              backgroundColor: '#ecfdf5',
+              color: '#047857',
+              border: '1px solid #a7f3d0',
+              borderRadius: '100px',
+              padding: '6px 14px',
+              fontSize: '0.85rem',
+              fontWeight: '700',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '6px',
+              cursor: 'pointer'
+            }}
+          >
+            <LifeBuoy size={16} /> Get Help
+          </button>
           
           {/* Cart Icon */}
           <Link to="/cart" style={{ position: 'relative', display: 'flex', alignItems: 'center', color: 'var(--text-secondary)' }} className="nav-link-cart">
@@ -295,6 +317,8 @@ export const Navbar = () => {
           )}
         </div>
       )}
+      {/* Get Help Modal Component */}
+      <GetHelpModal isOpen={isHelpModalOpen} onClose={() => setIsHelpModalOpen(false)} />
     </header>
   );
 };
