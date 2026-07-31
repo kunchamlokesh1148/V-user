@@ -4,6 +4,50 @@ import { supabase } from '../supabaseClient';
 import { useAuth } from '../context/AuthContext';
 import { Package, Clock, Eye } from 'lucide-react';
 
+const getStatusBadgeStyle = (status) => {
+  const s = (status || 'pending').toLowerCase();
+  if (s === 'delivered') {
+    return {
+      backgroundColor: 'var(--success-light)',
+      color: 'var(--success)',
+      label: 'Delivered'
+    };
+  }
+  if (s === 'cancelled') {
+    return {
+      backgroundColor: 'var(--error-light)',
+      color: 'var(--error)',
+      label: 'Cancelled'
+    };
+  }
+  if (s === 'accepted') {
+    return {
+      backgroundColor: 'var(--info-light)',
+      color: 'var(--info)',
+      label: 'Accepted'
+    };
+  }
+  if (s === 'packed') {
+    return {
+      backgroundColor: '#eef2ff',
+      color: '#4f46e5',
+      label: 'Packed'
+    };
+  }
+  if (s === 'out for delivery') {
+    return {
+      backgroundColor: '#e0f2fe',
+      color: '#0284c7',
+      label: 'Out For Delivery'
+    };
+  }
+  return {
+    backgroundColor: 'var(--warning-light)',
+    color: 'var(--warning)',
+    label: status === 'pending' ? 'Placed / Pending' : (status || 'Placed')
+  };
+};
+
 export const Orders = () => {
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -103,13 +147,22 @@ export const Orders = () => {
                       {new Date(order.created_at).toLocaleDateString(undefined, { dateStyle: 'medium' })}
                     </td>
                     <td style={{ padding: '16px 24px' }}>
-                      <span className={`badge ${
-                        order.status === 'completed' ? 'badge-success' :
-                        order.status === 'shipped' ? 'badge-primary' :
-                        order.status === 'cancelled' ? 'badge-error' : 'badge-warning'
-                      }`}>
-                        {order.status || 'Pending'}
-                      </span>
+                      {(() => {
+                        const style = getStatusBadgeStyle(order.status);
+                        return (
+                          <span style={{
+                            padding: '6px 14px',
+                            borderRadius: 'var(--radius-full)',
+                            fontSize: '0.75rem',
+                            fontWeight: '700',
+                            display: 'inline-block',
+                            backgroundColor: style.backgroundColor,
+                            color: style.color
+                          }}>
+                            {style.label}
+                          </span>
+                        );
+                      })()}
                     </td>
                     <td style={{ padding: '16px 24px', fontWeight: '700', fontSize: '0.875rem' }}>
                       ₹{order.total_amount ? Number(order.total_amount).toFixed(2) : '0.00'}

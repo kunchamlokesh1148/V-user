@@ -3,6 +3,50 @@ import { useParams, Link } from 'react-router-dom';
 import { supabase } from '../supabaseClient';
 import { ArrowLeft, Clock, MapPin, CreditCard, Package, Phone, Truck } from 'lucide-react';
 
+const getStatusBadgeStyle = (status) => {
+  const s = (status || 'pending').toLowerCase();
+  if (s === 'delivered') {
+    return {
+      backgroundColor: 'var(--success-light)',
+      color: 'var(--success)',
+      label: 'Delivered'
+    };
+  }
+  if (s === 'cancelled') {
+    return {
+      backgroundColor: 'var(--error-light)',
+      color: 'var(--error)',
+      label: 'Cancelled'
+    };
+  }
+  if (s === 'accepted') {
+    return {
+      backgroundColor: 'var(--info-light)',
+      color: 'var(--info)',
+      label: 'Accepted'
+    };
+  }
+  if (s === 'packed') {
+    return {
+      backgroundColor: '#eef2ff',
+      color: '#4f46e5',
+      label: 'Packed'
+    };
+  }
+  if (s === 'out for delivery') {
+    return {
+      backgroundColor: '#e0f2fe',
+      color: '#0284c7',
+      label: 'Out For Delivery'
+    };
+  }
+  return {
+    backgroundColor: 'var(--warning-light)',
+    color: 'var(--warning)',
+    label: status === 'pending' ? 'Placed / Pending' : (status || 'Placed')
+  };
+};
+
 export const OrderDetails = () => {
   const { id } = useParams();
   const [order, setOrder] = useState(null);
@@ -104,13 +148,22 @@ export const OrderDetails = () => {
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '8px' }}>
             <span style={{ fontSize: '0.875rem', color: 'var(--text-muted)' }}>Status</span>
-            <span className={`badge ${
-              order.status === 'Delivered' ? 'badge-success' :
-              order.status === 'Cancelled' ? 'badge-error' :
-              order.status === 'Out For Delivery' ? 'badge-primary' : 'badge-warning'
-            }`} style={{ padding: '8px 16px', fontSize: '0.875rem' }}>
-              {order.status || 'Placed'}
-            </span>
+            {(() => {
+              const style = getStatusBadgeStyle(order.status);
+              return (
+                <span style={{
+                  padding: '8px 18px',
+                  borderRadius: 'var(--radius-full)',
+                  fontSize: '0.875rem',
+                  fontWeight: '700',
+                  display: 'inline-block',
+                  backgroundColor: style.backgroundColor,
+                  color: style.color
+                }}>
+                  {style.label}
+                </span>
+              );
+            })()}
           </div>
         </div>
       </div>
