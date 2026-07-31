@@ -103,16 +103,52 @@ export const Checkout = () => {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        minHeight: '60vh',
+        minHeight: '65vh',
         padding: '20px'
       }}>
-        <div className="card text-center" style={{ maxWidth: '500px', padding: '40px', boxShadow: 'var(--shadow-lg)' }}>
-          <CheckCircle size={64} style={{ color: 'var(--success)', margin: '0 auto 20px auto' }} />
-          <h2 style={{ fontSize: '1.75rem', fontWeight: '800', marginBottom: '8px' }}>Order Placed Successfully!</h2>
-          <p style={{ color: 'var(--text-secondary)', marginBottom: '24px', fontSize: '0.9rem' }}>
-            Your wholesale request has been recorded. Directing you to your order tracking portal...
+        <div 
+          className="card text-center order-success-card" 
+          style={{ 
+            maxWidth: '520px', 
+            padding: '48px 36px', 
+            borderRadius: '28px',
+            border: '2px solid #10b981',
+            backgroundColor: '#ffffff'
+          }}
+        >
+          <div className="order-success-check" style={{
+            width: '80px',
+            height: '80px',
+            borderRadius: '50%',
+            backgroundColor: '#ecfdf5',
+            color: '#10b981',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            margin: '0 auto 24px auto',
+            boxShadow: '0 10px 25px -5px rgba(16, 185, 129, 0.4)'
+          }}>
+            <CheckCircle size={48} />
+          </div>
+          <h2 style={{ fontSize: '2rem', fontWeight: '800', marginBottom: '8px', color: '#0f172a' }}>
+            🎉 Order Placed Successfully!
+          </h2>
+          <p style={{ color: '#475569', marginBottom: '28px', fontSize: '0.95rem', lineHeight: '1.5' }}>
+            Your wholesale request has been recorded. Navigating to your tracking dashboard...
           </p>
-          <div className="skeleton" style={{ height: '4px', width: '100px', margin: '0 auto', borderRadius: 'var(--radius-full)' }}></div>
+          <div style={{
+            width: '100%',
+            height: '6px',
+            backgroundColor: '#e2e8f0',
+            borderRadius: '100px',
+            overflow: 'hidden'
+          }}>
+            <div className="order-success-bar" style={{
+              height: '100%',
+              backgroundColor: '#10b981',
+              borderRadius: '100px'
+            }}></div>
+          </div>
         </div>
       </div>
     );
