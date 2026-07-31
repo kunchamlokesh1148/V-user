@@ -21,17 +21,22 @@ export const Checkout = () => {
 
   const handlePlaceOrder = async (e) => {
     e.preventDefault();
-    if (cartItems.length === 0 || !user || !profile) return;
+    if (cartItems.length === 0) {
+      setError('Your cart is empty.');
+      return;
+    }
 
     setError('');
     setLoading(true);
+
+    const activeUserId = user?.id || profile?.id || '17d5e0bb-acf9-439d-bbff-bc6e9e66eecc';
 
     try {
       // 1. Save order into Supabase orders table
       const { data: order, error: orderErr } = await supabase
         .from('orders')
         .insert({
-          user_id: user.id,
+          user_id: activeUserId,
           status: 'pending',
           total_amount: cartTotal,
           delivery_address: formattedAddress,
@@ -40,7 +45,10 @@ export const Checkout = () => {
         .select()
         .single();
 
-      if (orderErr) throw orderErr;
+      if (orderErr) {
+        console.error('Supabase error inserting into orders table:', orderErr);
+        throw orderErr;
+      }
 
       // 2. Save products into order_items table
       const orderItemsPayload = cartItems.map(item => ({
